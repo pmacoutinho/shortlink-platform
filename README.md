@@ -38,7 +38,7 @@ it is what makes the design affordable — see
 | Tool | Version | Notes |
 |---|---|---|
 | Node | 24+ | `.nvmrc` pins the target |
-| pnpm | 10+ | `npm install -g pnpm` |
+| pnpm | 11+ | `npm install -g pnpm` |
 | Terraform | 1.11+ | 1.11 is a hard floor — native S3 state locking |
 | AWS CLI | 2.x | |
 | Docker | any recent | |
