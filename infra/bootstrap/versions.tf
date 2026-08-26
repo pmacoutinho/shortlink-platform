@@ -11,17 +11,16 @@ terraform {
   }
 
   # This stack bootstraps its own backend, so it starts on local state.
-  # After the first successful apply, uncomment the block below, run
-  # `terraform init -migrate-state`, and the bootstrap stack moves into the
-  # bucket it just created. See docs/adr/0003-terraform-state-bootstrap.md.
-  #
-  # backend "s3" {
-  #   bucket       = "<state_bucket_name from outputs>"
-  #   key          = "bootstrap/terraform.tfstate"
-  #   region       = "eu-west-1"
-  #   encrypt      = true
-  #   use_lockfile = true
-  # }
+  # After the first successful apply, the block below will be uncommented, and
+  # `terraform init -migrate-state` will be run. The bootstrap stack moves into
+  # the bucket it just created. See docs/adr/0003-terraform-state-bootstrap.md.
+  backend "s3" {
+    bucket       = "shortlink-tfstate-727728513373"
+    key          = "bootstrap/terraform.tfstate"
+    region       = "eu-west-1"
+    encrypt      = true
+    use_lockfile = true
+  }
 }
 
 provider "aws" {
