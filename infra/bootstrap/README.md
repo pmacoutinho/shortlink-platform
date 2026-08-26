@@ -16,13 +16,13 @@ make bootstrap-apply
 
 ## What it creates
 
-| Resource | Why |
-|---|---|
-| S3 bucket | Terraform state for every other stack. Versioned, encrypted, TLS-only, 90-day version retention. |
-| GitHub OIDC provider | Lets Actions exchange a short-lived token for an AWS role, so no access keys exist anywhere. |
-| `shortlink-github-plan` role | Read-only. Assumed by `terraform plan` on pull requests, including from forks. |
-| `shortlink-github-apply` role | Assumed by applies, and only from `refs/heads/main`. A pull request cannot reach it. |
-| Budget alarm | Emails at 50% and 90% of actual spend, and at 100% forecast. The safety net for a forgotten `make down`. |
+| Resource                      | Why                                                                                                      |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------- |
+| S3 bucket                     | Terraform state for every other stack. Versioned, encrypted, TLS-only, 90-day version retention.         |
+| GitHub OIDC provider          | Lets Actions exchange a short-lived token for an AWS role, so no access keys exist anywhere.             |
+| `shortlink-github-plan` role  | Read-only. Assumed by `terraform plan` on pull requests, including from forks.                           |
+| `shortlink-github-apply` role | Assumed by applies, and only from `refs/heads/main`. A pull request cannot reach it.                     |
+| Budget alarm                  | Emails at 50% and 90% of actual spend, and at 100% forecast. The safety net for a forgotten `make down`. |
 
 ## After the first apply
 

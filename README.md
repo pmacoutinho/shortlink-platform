@@ -35,14 +35,14 @@ it is what makes the design affordable — see
 
 ### Prerequisites
 
-| Tool | Version | Notes |
-|---|---|---|
-| Node | 24+ | `.nvmrc` pins the target |
-| pnpm | 11+ | `npm install -g pnpm` |
-| Terraform | 1.11+ | 1.11 is a hard floor — native S3 state locking |
-| AWS CLI | 2.x | |
-| Docker | any recent | |
-| kubectl | 1.31+ | from phase 02 |
+| Tool      | Version    | Notes                                          |
+| --------- | ---------- | ---------------------------------------------- |
+| Node      | 24+        | `.nvmrc` pins the target                       |
+| pnpm      | 11+        | `npm install -g pnpm`                          |
+| Terraform | 1.11+      | 1.11 is a hard floor — native S3 state locking |
+| AWS CLI   | 2.x        |                                                |
+| Docker    | any recent |                                                |
+| kubectl   | 1.31+      | from phase 02                                  |
 
 ### First run
 
@@ -86,19 +86,19 @@ docs/adr/     architecture decision records              (ongoing)
 
 ## Build phases
 
-| | Phase | Delivers |
-|---|---|---|
-| ✅ | 00 Ground rules | Repo, CI skeleton, Terraform bootstrap, first ADRs |
-| | 01 Application | Four services on Docker Compose, tested and instrumented |
-| | 02 Containers | Distroless images, Helm chart, running on kind |
-| | 03 AWS foundation | VPC, RDS, SQS, ECR, DNS as hand-written modules |
-| | 04 Cluster | EKS, Karpenter, Pod Identity, addons, `make up` / `make down` |
-| | 05 Delivery | GitHub Actions to ECR, Argo CD reconciling `deploy/` |
-| | 05b Jenkins | A second pipeline, entirely in JCasC |
-| | 06 Observability | Prometheus, Grafana, Loki, OpenTelemetry, SLOs |
-| | 07 Proof | k6 load tests, KEDA, spot-interruption chaos |
-| | 08 Portability | The same platform on k3s, one variable |
-| | 09 Packaging | README, diagrams, runbook, demo |
+|     | Phase             | Delivers                                                      |
+| --- | ----------------- | ------------------------------------------------------------- |
+| ✅  | 00 Ground rules   | Repo, CI skeleton, Terraform bootstrap, first ADRs            |
+|     | 01 Application    | Four services on Docker Compose, tested and instrumented      |
+|     | 02 Containers     | Distroless images, Helm chart, running on kind                |
+|     | 03 AWS foundation | VPC, RDS, SQS, ECR, DNS as hand-written modules               |
+|     | 04 Cluster        | EKS, Karpenter, Pod Identity, addons, `make up` / `make down` |
+|     | 05 Delivery       | GitHub Actions to ECR, Argo CD reconciling `deploy/`          |
+|     | 05b Jenkins       | A second pipeline, entirely in JCasC                          |
+|     | 06 Observability  | Prometheus, Grafana, Loki, OpenTelemetry, SLOs                |
+|     | 07 Proof          | k6 load tests, KEDA, spot-interruption chaos                  |
+|     | 08 Portability    | The same platform on k3s, one variable                        |
+|     | 09 Packaging      | README, diagrams, runbook, demo                               |
 
 ## Licence
 

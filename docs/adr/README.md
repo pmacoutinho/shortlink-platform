@@ -13,12 +13,12 @@ old one superseded — the history of what you believed and when is the point.
 
 ## Index
 
-| # | Decision | Status |
-|---|---|---|
-| [0001](0001-managed-control-plane.md) | EKS rather than self-provisioned k3s | Accepted |
-| [0002](0002-monorepo-with-in-repo-gitops.md) | Monorepo, with the GitOps directory inside it | Accepted |
-| [0003](0003-terraform-state-bootstrap.md) | Bootstrap stack owns remote state; S3 native locking | Accepted |
-| [0004](0004-ephemeral-infrastructure.md) | Infrastructure is ephemeral and priced hourly | Accepted |
+| #                                            | Decision                                             | Status   |
+| -------------------------------------------- | ---------------------------------------------------- | -------- |
+| [0001](0001-managed-control-plane.md)        | EKS rather than self-provisioned k3s                 | Accepted |
+| [0002](0002-monorepo-with-in-repo-gitops.md) | Monorepo, with the GitOps directory inside it        | Accepted |
+| [0003](0003-terraform-state-bootstrap.md)    | Bootstrap stack owns remote state; S3 native locking | Accepted |
+| [0004](0004-ephemeral-infrastructure.md)     | Infrastructure is ephemeral and priced hourly        | Accepted |
 
 ## Backlog
 
