@@ -20,10 +20,17 @@ override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
-# tfvars often carry secrets or account-specific values; examples are committed
-*.tfvars
-*.tfvars.json
-!*.tfvars.example
+# tfvars are COMMITTED. They are configuration - region, sizes, repo slug -
+# and versioning them is the point. Secrets never go in them: they live in
+# .env as TF_VAR_*, or are generated straight into Secrets Manager.
+# If a tfvars file ever must hold a secret, name it *.secret.tfvars.
+*.secret.tfvars
+*.secret.tfvars.json
+
+# secrets, loaded into the shell by the Makefile
+.env
+.env.*
+!.env.example
 
 # local kube / cloud config
 kubeconfig*

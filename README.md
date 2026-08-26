@@ -57,14 +57,16 @@ Once, before any other stack exists. See
 [`infra/bootstrap/README.md`](infra/bootstrap/README.md).
 
 ```bash
-cd infra/bootstrap
-cp terraform.tfvars.example terraform.tfvars && $EDITOR terraform.tfvars
-cd -
+cp .env.example .env && $EDITOR .env    # your budget alert address
 
 make bootstrap-init
 make bootstrap-plan
 make bootstrap-apply
 ```
+
+Configuration lives in `infra/bootstrap/terraform.tfvars`, which is committed.
+Only secrets go in `.env`, which is not — the Makefile sources it before every
+Terraform command.
 
 ## Layout
 

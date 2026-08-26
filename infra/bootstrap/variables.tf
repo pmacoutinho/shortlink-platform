@@ -27,8 +27,9 @@ variable "budget_limit_usd" {
 }
 
 variable "budget_notification_email" {
-  description = "Where budget alerts are sent."
+  description = "Where budget alerts are sent. Supplied via TF_VAR_ from .env, never committed."
   type        = string
+  sensitive   = true
 
   validation {
     condition     = can(regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", var.budget_notification_email))

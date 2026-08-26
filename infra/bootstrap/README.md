@@ -6,13 +6,26 @@ remote state.
 Run once, before anything else in `infra/` exists.
 
 ```bash
-cp terraform.tfvars.example terraform.tfvars
-$EDITOR terraform.tfvars
+cp .env.example .env    # at the repo root
+$EDITOR .env            # set TF_VAR_budget_notification_email
 
 make bootstrap-init
 make bootstrap-plan     # read this properly the first time
 make bootstrap-apply
 ```
+
+### Where values come from
+
+`terraform.tfvars` is **committed** — it holds configuration (region, project,
+repo slug, budget ceiling), and versioning that is the point.
+
+`.env` at the repo root is **not** committed. It holds the one value that
+should not be public, exported as `TF_VAR_budget_notification_email`. The
+Makefile sources it before every Terraform command, so nothing needs exporting
+by hand. Terraform reads any `TF_VAR_<name>` variable from the environment.
+
+If a tfvars file ever has to carry a secret, name it `*.secret.tfvars` — that
+pattern is gitignored.
 
 ## What it creates
 

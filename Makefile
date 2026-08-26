@@ -17,6 +17,16 @@ SHELL := /usr/bin/env bash
         bootstrap-init bootstrap-plan bootstrap-apply bootstrap-destroy check
 
 BOOTSTRAP_DIR := infra/bootstrap
+ENV_FILE     := .env
+
+# Secrets reach Terraform as TF_VAR_* from .env, which is gitignored. tfvars
+# files are committed and hold configuration only. `set -a` exports everything
+# the file sets; the `if` keeps a missing .env from failing the recipe, so the
+# error you get is Terraform's clear "no value for required variable" rather
+# than a shell error about a missing file.
+define with_env
+set -a; if [ -f $(ENV_FILE) ]; then . ./$(ENV_FILE); fi; set +a;
+endef
 
 ## ---------------------------------------------------------------- meta
 
@@ -62,13 +72,13 @@ tf-validate: ## Validate the bootstrap configuration
 ## bucket, the GitHub OIDC trust, and the budget alarm. See docs/adr/0003.
 
 bootstrap-init: ## Initialise the bootstrap stack (local state)
-	cd $(BOOTSTRAP_DIR) && terraform init -input=false
+	@$(with_env) cd $(BOOTSTRAP_DIR) && terraform init -input=false
 
 bootstrap-plan: ## Show what the bootstrap stack would create
-	cd $(BOOTSTRAP_DIR) && terraform plan -input=false
+	@$(with_env) cd $(BOOTSTRAP_DIR) && terraform plan -input=false
 
 bootstrap-apply: ## Create the state bucket, OIDC provider and budget alarm
-	cd $(BOOTSTRAP_DIR) && terraform apply -input=false
+	@$(with_env) cd $(BOOTSTRAP_DIR) && terraform apply -input=false
 
 bootstrap-destroy: ## Tear the bootstrap stack down (empty the bucket first)
-	cd $(BOOTSTRAP_DIR) && terraform destroy -input=false
+	@$(with_env) cd $(BOOTSTRAP_DIR) && terraform destroy -input=false
