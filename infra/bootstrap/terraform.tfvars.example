@@ -1,0 +1,14 @@
+# Copy to terraform.tfvars and fill in. terraform.tfvars is gitignored.
+#
+#   cp terraform.tfvars.example terraform.tfvars
+
+# GitHub repo allowed to assume the deploy roles.
+github_repository = "pmacoutinho/shortlink-platform"
+
+# Where budget alerts land.
+budget_notification_email = "you@example.com"
+
+# Optional overrides.
+# project          = "shortlink"
+# aws_region       = "eu-west-1"
+# budget_limit_usd = "20"
