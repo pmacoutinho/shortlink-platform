@@ -24,7 +24,7 @@ output "github_apply_role_arn" {
 }
 
 output "backend_config" {
-  description = "Paste this into the backend block of the next stack you write."
+  description = "Backend block for the next stack, ready to paste."
   value       = <<-EOT
     backend "s3" {
       bucket       = "${aws_s3_bucket.state.id}"

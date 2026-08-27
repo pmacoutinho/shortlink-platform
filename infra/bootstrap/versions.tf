@@ -10,10 +10,9 @@ terraform {
     }
   }
 
-  # This stack bootstraps its own backend, so it starts on local state.
-  # After the first successful apply, the block below will be uncommented, and
-  # `terraform init -migrate-state` will be run. The bootstrap stack moves into
-  # the bucket it just created. See docs/adr/0003-terraform-state-bootstrap.md.
+  # This stack creates the bucket it stores its own state in, so its first
+  # apply ran on a local backend. The state now lives in that bucket. Backend
+  # blocks cannot use variables, so the name is a literal. See ADR 0003.
   backend "s3" {
     bucket       = "shortlink-tfstate-727728513373"
     key          = "bootstrap/terraform.tfstate"

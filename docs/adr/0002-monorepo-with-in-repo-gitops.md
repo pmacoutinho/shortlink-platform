@@ -15,8 +15,8 @@ reviewer spends about ninety seconds on it and will not clone a second repo.
 ## Options considered
 
 **A. Separate config repo.** The conventional split. A CI job in the app repo
-commits image tags into the config repo. Clean blast-radius separation — a
-deploy cannot be caused by an accidental app-code merge — and it scales to many
+commits image tags into the config repo. Clean blast-radius separation, since a
+deploy cannot be caused by an accidental app-code merge, and it scales to many
 teams sharing one platform.
 
 Against it: two repositories to read, two to clone, and a cross-repo commit
@@ -42,8 +42,8 @@ marked to skip CI or the pipeline will trigger itself in a loop. This is the
 one real trap of the choice and it is worth a comment in the workflow.
 
 Reviewability is the thing gained, and for this project it is worth more than
-the boundary given up. That is a portfolio judgement, not a general one —
-at a real organisation with several teams on one platform, option A is right,
+the boundary given up. That is a portfolio judgement, not a general one. At a
+real organisation with several teams on one platform, option A is right,
 and saying so in an interview is the point of having written this down.
 
 ## Revisit when

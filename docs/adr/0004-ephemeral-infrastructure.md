@@ -7,7 +7,7 @@
 
 The platform runs in a personal AWS account. Left running continuously it
 costs roughly $145/month, dominated by the EKS control plane, the NAT gateway
-and the load balancer — none of which get cheaper when idle.
+and the load balancer, none of which get cheaper when idle.
 
 The project also needs to be demonstrable to someone who is not the author,
 which normally argues for keeping it live.
@@ -21,7 +21,7 @@ indefinitely, for something that receives essentially no traffic.
 a month with forty hours of work in it, and about $1/month when fully torn
 down. No live URL.
 
-**C. A cheaper permanent variant** — k3s on spot, or Fargate without a cluster.
+**C. A cheaper permanent variant.** k3s on spot, or Fargate without a cluster.
 Around $25/month, but it gives up the managed-cluster material that is the
 point of the project. Covered by ADR 0001.
 
@@ -38,8 +38,8 @@ Cost is stated per hour in all documentation.
 
 `make up` and `make down` are the primary interface to the project and both are
 built in phase 04. Teardown must be reliable on the first attempt: resources
-created by in-cluster controllers rather than by Terraform — Karpenter nodes,
-load balancers from the ALB controller — orphan themselves under the wrong
+created by in-cluster controllers rather than by Terraform, such as Karpenter
+nodes and load balancers from the ALB controller, orphan themselves under the wrong
 dependency ordering, and orphans keep billing after `destroy` reports success.
 Early teardowns are verified against the console rather than trusted.
 
@@ -61,5 +61,5 @@ so `make up` from an empty account is tested periodically rather than assumed.
 ## Revisit when
 
 The project stops being actively developed and a permanently live demo becomes
-worth more than the saving — at which point the k3s variant in ADR 0001 is the
+worth more than the saving, at which point the k3s variant in ADR 0001 is the
 cheaper way to get one.

@@ -2,8 +2,9 @@
 # Bootstrap
 #
 # The one stack that cannot use remote state, because it is the stack that
-# creates remote state. Runs on a local backend for its first apply, then
-# migrates into the bucket it made. Everything else in infra/ depends on this.
+# creates remote state. Its first apply ran on a local backend and its state
+# was then migrated into the bucket below. Everything else in infra/ depends
+# on this.
 # ---------------------------------------------------------------------------
 
 data "aws_caller_identity" "current" {}
@@ -213,8 +214,7 @@ resource "aws_iam_role_policy_attachment" "github_apply_admin" {
 }
 
 # ------------------------------------------------------------------ budget
-# This project is cheap only while nobody forgets to run `make down`.
-# The alarm is the safety net for exactly that mistake.
+# The safety net for infrastructure left running by accident.
 
 resource "aws_budgets_budget" "monthly" {
   name         = "${var.project}-monthly"

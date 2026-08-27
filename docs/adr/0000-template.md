@@ -10,9 +10,9 @@ before this point. No solutions yet.
 
 ## Options considered
 
-**A. Name** — what it is. Argument for, argument against.
+**A. Name.** What it is. Argument for, argument against.
 
-**B. Name** — same.
+**B. Name.** Same.
 
 ## Decision
 

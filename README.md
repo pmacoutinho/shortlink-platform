@@ -6,7 +6,7 @@ GitOps delivery through Argo CD, and an observability stack with real SLOs.
 
 > **Status: phase 00 of 09.** Scaffolding and the Terraform bootstrap stack.
 > Nothing is deployed yet. This README grows with each phase and gets its
-> proper introduction — diagram first, load-test numbers second — in phase 09.
+> proper introduction, diagram first and load-test numbers second, in phase 09.
 
 ## The idea
 
@@ -28,21 +28,21 @@ The redirect never waits on a write.
 
 The cluster exists while work is happening and is destroyed afterwards. Roughly
 $0.20/hour while up, about $1/month torn down. `make down` is not hygiene here,
-it is what makes the design affordable — see
+it is what makes the design affordable. See
 [ADR 0004](docs/adr/0004-ephemeral-infrastructure.md).
 
 ## Getting started
 
 ### Prerequisites
 
-| Tool      | Version    | Notes                                          |
-| --------- | ---------- | ---------------------------------------------- |
-| Node      | 24+        | `.nvmrc` pins the target                       |
-| pnpm      | 11+        | `npm install -g pnpm`                          |
-| Terraform | 1.11+      | 1.11 is a hard floor — native S3 state locking |
-| AWS CLI   | 2.x        |                                                |
-| Docker    | any recent |                                                |
-| kubectl   | 1.31+      | from phase 02                                  |
+| Tool      | Version    | Notes                                         |
+| --------- | ---------- | --------------------------------------------- |
+| Node      | 24+        | `.nvmrc` pins the target                      |
+| pnpm      | 11+        | `npm install -g pnpm`                         |
+| Terraform | 1.11+      | 1.11 is a hard floor: native S3 state locking |
+| AWS CLI   | 2.x        |                                               |
+| Docker    | any recent |                                               |
+| kubectl   | 1.31+      | from phase 02                                 |
 
 ### First run
 
@@ -65,7 +65,7 @@ make bootstrap-apply
 ```
 
 Configuration lives in `infra/bootstrap/terraform.tfvars`, which is committed.
-Only secrets go in `.env`, which is not — the Makefile sources it before every
+Only secrets go in `.env`, which is not. The Makefile sources it before every
 Terraform command.
 
 ## Layout
@@ -82,9 +82,9 @@ docs/adr/     architecture decision records              (ongoing)
 
 ## Documentation
 
-- [Architecture decision records](docs/adr/) — why things are the way they are
-- [Bootstrap stack](infra/bootstrap/README.md) — state, OIDC, budget alarm
-- [Workflows](.github/workflows/README.md) — what CI does and when
+- [Architecture decision records](docs/adr/): why things are the way they are
+- [Bootstrap stack](infra/bootstrap/README.md): state, OIDC, budget alarm
+- [Workflows](.github/workflows/README.md): what CI does and when
 
 ## Build phases
 
@@ -104,4 +104,4 @@ docs/adr/     architecture decision records              (ongoing)
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

@@ -13,7 +13,7 @@ It also has to be affordable. The cluster is paid for personally, out of an
 account with no company behind it.
 
 Two things were already fixed before this decision. The infrastructure is
-ephemeral — the cluster exists while work is happening and is destroyed after.
+ephemeral: the cluster exists while work is happening and is destroyed after.
 And the workloads are packaged as Helm charts that must run unchanged on a
 local kind cluster, which means nothing above the cluster layer may assume a
 particular cloud.
@@ -25,7 +25,7 @@ autoscaling group. Around $25/month if left running permanently, which is
 cheap enough to keep a live URL on a CV. Provisioning the control plane by
 hand demonstrates more raw infrastructure skill than consuming a managed one,
 and getting IAM roles for service accounts working means publishing an OIDC
-discovery document to S3 and registering it as an identity provider — a
+discovery document to S3 and registering it as an identity provider, a
 genuinely interesting piece of work.
 
 Against it: "EKS" appears in AWS job descriptions and "k3s" does not. It also
@@ -37,7 +37,7 @@ Identity and the AWS Load Balancer Controller available as first-class
 integrations. Those three are the specific things AWS-shaped job postings ask
 for. Left running it costs roughly $145/month, which is unaffordable.
 
-Priced by the hour instead — which is what "ephemeral" actually means — it is
+Priced by the hour instead, which is what "ephemeral" actually means, it is
 about $0.20/hour all in, or under a dollar for an evening's work. The monthly
 figure only applies to a mistake.
 
@@ -55,7 +55,7 @@ that neither cluster makes on its own.
 
 Teardown discipline stops being hygiene and becomes load-bearing. `make down`
 is written in the same phase as `make up`, not later, and it has to destroy
-cleanly on the first attempt — Karpenter nodes and controller-created load
+cleanly on the first attempt: Karpenter nodes and controller-created load
 balancers both orphan themselves if the dependency ordering is wrong, and
 orphans keep billing after `terraform destroy` reports success.
 
