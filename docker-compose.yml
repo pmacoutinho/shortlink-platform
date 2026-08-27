@@ -1,0 +1,98 @@
+# Local development dependencies.
+#
+# Everything here has a counterpart in AWS from phase 03 onwards: Postgres
+# becomes RDS, Valkey becomes an in-cluster StatefulSet or ElastiCache, and
+# LocalStack's SQS becomes a real queue. The application only ever sees a URL,
+# so nothing in the code changes when they move.
+#
+# Versions are pinned to what AWS will run, so behaviour matches.
+#
+# Every port is published to 127.0.0.1 rather than 0.0.0.0. Docker's default
+# binds to all interfaces, which would put Postgres with a known password, and
+# Valkey with no password at all, on the LAN and on any VPN or mesh network
+# this machine has joined.
+
+name: shortlink
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: shortlink
+      # Committed in the clear on purpose. This database is thrown away by
+      # `make dev-clean`, holds no real data, and is bound to loopback only,
+      # so the value is not a secret and hardcoding it means `make dev` works
+      # on a fresh clone with no setup. The production credential is generated
+      # by Terraform into Secrets Manager and never appears in a file.
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: shortlink
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # pg_isready, not a port check: the container accepts connections
+      # before the database is ready to answer queries.
+      test: ['CMD-SHELL', 'pg_isready -U shortlink -d shortlink']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  valkey:
+    image: valkey/valkey:8-alpine
+    # Persistence off. This is a cache, and a cache that survives a restart
+    # hides bugs where the code assumes the cache is warm.
+    command: ['valkey-server', '--save', '', '--appendonly', 'no']
+    ports:
+      - '127.0.0.1:6379:6379'
+    healthcheck:
+      test: ['CMD', 'valkey-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  localstack:
+    image: localstack/localstack:4
+    environment:
+      SERVICES: sqs
+      AWS_DEFAULT_REGION: eu-west-1
+      # LocalStack ignores credentials but the SDK refuses to start without them.
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+    ports:
+      - '127.0.0.1:4566:4566'
+    volumes:
+      # Anything in ready.d runs once LocalStack reports healthy.
+      - ./scripts/localstack:/etc/localstack/init/ready.d
+    healthcheck:
+      # Checks the condition dependents actually care about: the queue exists.
+      # Health endpoint state is not enough, because LocalStack reports SQS as
+      # "available" before it starts and "running" afterwards, and the queues
+      # are created by an init script that runs after LocalStack is ready.
+      test:
+        [
+          'CMD-SHELL',
+          'awslocal sqs get-queue-url --queue-name shortlink-clicks --region eu-west-1 >/dev/null 2>&1',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 20s
+
+  # Applies migrations and exits. A task, not a service, so it sits behind a
+  # profile and stays out of `docker compose up`. Invoked by `make migrate`.
+  # Phase 02 runs the same image as a Kubernetes Job before each rollout.
+  migrate:
+    image: ghcr.io/amacneil/dbmate:2
+    profiles: ['tools']
+    environment:
+      DATABASE_URL: postgres://shortlink:dev@postgres:5432/shortlink?sslmode=disable
+    volumes:
+      - ./db:/db
+    command: ['--wait', 'up']
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
